@@ -131,5 +131,43 @@
     "derived_total": 1,
     "derived_contaminated": 1,
     "derived_unknown_lineage": false
+  },
+  {
+    "scenario": "NHS opt-out (published figures)",
+    "store_cache_ttl": 1728000.0,
+    "consumer_poll_interval": null,
+    "tracks_lineage": true,
+    "erased_at_source": false,
+    "ledger_latency": 86400.0,
+    "store_latency": 1727990.0,
+    "store_latency_bound": 1728000.0,
+    "consumer_latency": Infinity,
+    "consumer_latency_bound": Infinity,
+    "observation_window": 86400.0,
+    "reads_attempted_after_revocation": 1440,
+    "reads_served_after_revocation": 1440,
+    "consumer_still_holds": true,
+    "derived_total": 1,
+    "derived_contaminated": 1,
+    "derived_unknown_lineage": false
+  },
+  {
+    "scenario": "NHS opt-out + on-chain listener",
+    "store_cache_ttl": 0.0,
+    "consumer_poll_interval": null,
+    "tracks_lineage": true,
+    "erased_at_source": false,
+    "ledger_latency": 0.0,
+    "store_latency": 0.0,
+    "store_latency_bound": 0.0,
+    "consumer_latency": Infinity,
+    "consumer_latency_bound": Infinity,
+    "observation_window": 86400.0,
+    "reads_attempted_after_revocation": 1440,
+    "reads_served_after_revocation": 0,
+    "consumer_still_holds": true,
+    "derived_total": 1,
+    "derived_contaminated": 1,
+    "derived_unknown_lineage": false
   }
 ]

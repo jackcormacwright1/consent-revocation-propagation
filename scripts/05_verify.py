@@ -27,6 +27,8 @@ def main() -> None:
     erasure = json.loads((RESULTS / "erasure.json").read_text())
     attacks = json.loads((RESULTS / "attacks.json").read_text())
     propagation = json.loads((RESULTS / "propagation.json").read_text())
+    deployed = json.loads((RESULTS / "deployed.json").read_text())
+    differencing = json.loads((RESULTS / "differencing.json").read_text())
     by_scenario = {row["scenario"]: row for row in propagation}
     totals = attacks["detected_of_total"]
 
@@ -78,10 +80,58 @@ def main() -> None:
           replicas["both_verify_alone"] and replicas["heads_differ"]
           and replicas["honest_answer"] is False and replicas["withheld_answer"] is True)
 
+    # --- deployed and proposed mechanisms ---
+    summary = deployed["summary"]
+    review = deployed["review_counts"]
+    claim("Ten real mechanisms are coded against the four distances.",
+          summary["mechanisms"] == 10 and len(deployed["mechanisms"]) == 10)
+    claim("Four of them are deployed national-scale systems.", summary["deployed"] == 4)
+    claim("None of the ten reaches copies already distributed.",
+          summary["reach_distributed_copies"] == 0)
+    claim("None of the ten reaches derived artefacts.",
+          summary["reach_derived_artefacts"] == 0)
+    claim("The furthest distance anything reaches is the custodian.",
+          summary["furthest_distance_any_mechanism_reaches"] == "custodian")
+    claim("All four deployed systems state the limit in the document given to participants.",
+          summary["deployed_disclosing_the_limit"] == summary["deployed_total"] == 4)
+    claim("The NHS opt-out's published end-to-end maximum is 21 days.",
+          math.isclose(summary["nhs_total_delay_days"], 21.0))
+    claim("Of which the register accounts for one day, under 5% of the total.",
+          math.isclose(summary["nhs_register_delay_days"], 1.0)
+          and summary["nhs_register_share_of_delay"] < 0.05)
+    claim("The review screened 55 studies, of which 5 described any propagation mechanism and 0 "
+          "measured propagation latency.",
+          review["studies_screened"] == 55 and review["any_propagation_mechanism"] == 5
+          and review["measured_propagation_latency"] == 0)
+
+    # --- differencing ---
+    attempts = differencing["attempts"]
+    unrounded = [a for a in attempts if a["decimals"] is None]
+    claim("An unrounded cohort mean gives the withdrawn record back in every draw, at every "
+          "cohort size.",
+          len(unrounded) == 7 and all(a["success_rate"] == 1.0 for a in unrounded))
+    claim("Guessing the published mean — the baseline — succeeds in roughly a quarter of draws.",
+          all(0.15 < a["baseline_success_rate"] < 0.35 for a in attempts))
+    claim("Rounding to one decimal place defeats the attack in a cohort of 10,000.",
+          next(a for a in attempts if a["decimals"] == 1 and a["cohort_size"] == 10_000
+               )["success_rate"] == 0.0)
+    claim("And does not defend a cohort of 10.",
+          next(a for a in attempts if a["decimals"] == 1 and a["cohort_size"] == 10
+               )["success_rate"] > 0.8)
+    claim("The measured rounding threshold matches the predicted one at every rounding.",
+          all(pair["predicted"] <= pair["measured"] <= pair["predicted"] * 3.5
+              for pair in differencing["thresholds"].values()))
+    claim("Published sufficient statistics give the withdrawn record back exactly.",
+          differencing["regression"]["sufficient_statistics_error"] < 1e-6)
+    claim("Coefficients published alone do not.",
+          differencing["regression"]["coefficients_only_error"] > 5.0)
+
     # --- propagation ---
-    claim("Seven configurations are measured.", len(propagation) == 7)
-    claim("The ledger records the withdrawal immediately in all seven.",
-          all(row["ledger_latency"] == 0.0 for row in propagation))
+    claim("Nine configurations are measured, seven invented and two taken from published figures.",
+          len(propagation) == 9)
+    claim("The ledger records the withdrawal immediately in every configuration but the one taken "
+          "from a real system.",
+          sum(row["ledger_latency"] == 0.0 for row in propagation) == 8)
     claim("Store latency never exceeds the store's consent cache lifetime.",
           all(row["store_latency"] <= row["store_latency_bound"] + 1e-9 for row in propagation))
     claim("Consumer latency never exceeds the consumer's poll interval.",
@@ -110,7 +160,7 @@ def main() -> None:
     claim("It still leaves the consumer holding its copy and the derived artefact intact.",
           erased["consumer_still_holds"] and erased["derived_contaminated"] == 1)
 
-    claim("The derived artefact survives in all seven configurations.",
+    claim("The derived artefact survives in every configuration measured.",
           all(row["derived_total"] == 1 for row in propagation)
           and all(row["derived_contaminated"] == 1 for row in propagation
                   if not row["derived_unknown_lineage"]))
@@ -125,6 +175,23 @@ def main() -> None:
              and row["consumer_latency"] <= 60.0]
     claim("Exactly one configuration propagates fully within a minute: the one nobody deploys.",
           clean == ["as specified"])
+
+    nhs = by_scenario["NHS opt-out (published figures)"]
+    listener = by_scenario["NHS opt-out + on-chain listener"]
+    claim("Under the NHS opt-out's published figures, every one of 1440 requests in the 24 hours "
+          "after a withdrawal is served.",
+          nhs["reads_served_after_revocation"] == 1440
+          and nhs["reads_attempted_after_revocation"] == 1440)
+    claim("The register is a day behind and the custodian 20 days behind.",
+          math.isclose(nhs["ledger_latency"], 86400.0)
+          and math.isclose(nhs["store_latency_bound"], 20 * 86400.0))
+    claim("Adding the propagation layer the blockchain proposals describe takes that from 1440 "
+          "to zero.",
+          listener["reads_served_after_revocation"] == 0
+          and listener["store_latency"] == 0.0)
+    claim("And leaves the consumer's copy and the derived artefact untouched in both.",
+          nhs["consumer_still_holds"] and listener["consumer_still_holds"]
+          and nhs["derived_contaminated"] == listener["derived_contaminated"] == 1)
 
     failures = [sentence for sentence, ok in checks if not ok]
     for sentence, ok in checks:

@@ -1,7 +1,8 @@
-"""Two figures. Run after 02 and 03.
+"""Three figures. Run after 02, 03 and 06.
 
   fig1_distance    how far a revocation travels, and how long each distance takes
   fig2_detection   which attacks each structure catches, and what the difference actually depends on
+  fig3_reach       how far ten real mechanisms reach, deployed and proposed
 """
 
 from __future__ import annotations
@@ -34,13 +35,15 @@ plt.rcParams.update({
 
 #: The right-hand edge of the time axis, and where anything unreached is drawn. One week: long enough
 #: that a nightly re-check has had six chances, so a marker here means never rather than not yet.
-WEEK = 7 * 24 * 3600.0
+DAY = 24 * 3600.0
+WEEK = 7 * DAY
+MONTH = 30 * DAY
 #: Where zero is drawn on a log axis, which cannot hold it. Labelled "immediate", not "0.3s".
 IMMEDIATE = 0.3
-#: And where infinity is drawn, in a shaded band well clear of the real axis so that "never" is not
-#: read as "a very long time".
-NEVER_AT = WEEK * 4.0
-BAND_FROM, BAND_TO = WEEK * 2.0, WEEK * 9.0
+#: And where infinity is drawn, in a shaded band clear of every real latency plotted — the longest of
+#: which is the NHS opt-out's 20 days — so that "never" cannot be misread as "a long time".
+NEVER_AT = 4 * MONTH
+BAND_FROM, BAND_TO = 2 * MONTH, 9 * MONTH
 
 
 def position(seconds: float) -> float:
@@ -74,9 +77,9 @@ def figure_distance(rows: list[dict]) -> None:
             top.annotate(f"{when} — {verb}", xy=(position(latency) * 1.6, y),
                          va="center", fontsize=8.5, color=INK)
         else:
-            top.annotate("", xy=(NEVER_AT * 1.5, y), xytext=(WEEK * 1.5, y),
+            top.annotate("", xy=(NEVER_AT * 1.5, y), xytext=(MONTH * 1.5, y),
                          arrowprops={"arrowstyle": "-|>", "color": colour, "linewidth": 1.4})
-            top.annotate(f"never — {verb}  ", xy=(WEEK * 1.3, y), ha="right",
+            top.annotate(f"never — {verb}  ", xy=(MONTH * 1.3, y), ha="right",
                          va="center", fontsize=8.5, color=UNREACHED)
         top.annotate(label, xy=(IMMEDIATE * 0.72, y), ha="right", va="center",
                      fontsize=9, color=INK)
@@ -114,8 +117,9 @@ def figure_distance(rows: list[dict]) -> None:
 
     bottom.set_yticks(range(len(order)))
     bottom.set_yticklabels([row["scenario"] for row in order], fontsize=8.5, color=INK)
-    bottom.set_title("B.  The same revocation under seven ordinary engineering choices.\n"
-                     "     A derived artefact survives in all seven.", loc="left", color=INK)
+    bottom.set_title("B.  The same revocation under seven ordinary engineering choices, and under the\n"
+                     "     NHS National Data Opt-Out's own published timescales. The artefact survives "
+                     "in all nine.", loc="left", color=INK)
     bottom.set_ylim(-0.7, len(order) - 0.3)
     bottom.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=3, fontsize=8.5,
                   handletextpad=0.4, columnspacing=2.0)
@@ -123,9 +127,9 @@ def figure_distance(rows: list[dict]) -> None:
     for axis in (top, bottom):
         axis.set_xscale("log")
         axis.set_xlim(IMMEDIATE * 0.6, BAND_TO)
-        axis.set_xticks([IMMEDIATE, 60, 3600, 86400, WEEK, NEVER_AT])
-        axis.set_xticklabels(["immediate", "1 min", "1 hour", "1 day", "1 week", "never"],
-                             fontsize=8.5)
+        axis.set_xticks([IMMEDIATE, 60, 3600, DAY, WEEK, MONTH, NEVER_AT])
+        axis.set_xticklabels(
+            ["immediate", "1 min", "1 hour", "1 day", "1 week", "1 month", "never"], fontsize=8.5)
         axis.axvspan(BAND_FROM, BAND_TO, color=SHADE, zorder=0)
         axis.grid(axis="x", color=SHADE, linewidth=0.6, zorder=0)
         axis.set_axisbelow(True)
@@ -181,14 +185,69 @@ def figure_detection(report: dict) -> None:
     plt.close(figure)
 
 
+def figure_reach(report: dict) -> None:
+    """How far each real mechanism reaches along the four distances.
+
+    The whole argument is the right-hand half of this chart being empty.
+    """
+    mechanisms = report["mechanisms"]
+    labels = ["the register", "the custodian", "copies already out", "derived artefacts"]
+    order = list(reversed(mechanisms))
+
+    figure, axis = plt.subplots(figsize=(8.0, 5.2))
+    axis.axvspan(1.5, 3.6, color=SHADE, zorder=0)
+
+    for index, mechanism in enumerate(order):
+        reached = mechanism["distances_reached"]
+        colour = REACHED if mechanism["kind"] == "deployed" else UNREACHED
+        axis.plot([-0.4, reached - 1], [index, index], color=colour, linewidth=9,
+                  solid_capstyle="butt", alpha=0.25, zorder=1)
+        for step in range(4):
+            on = step < reached
+            axis.plot([step], [index], marker="o" if on else "o", markersize=9 if on else 6,
+                      markerfacecolor=colour if on else "white",
+                      markeredgecolor=colour if on else MUTED,
+                      markeredgewidth=1.2, zorder=3)
+
+    axis.set_yticks(range(len(order)))
+    axis.set_yticklabels(
+        [f"{m['name']}" + ("" if m["kind"] == "deployed" else "  (proposed)") for m in order],
+        fontsize=8.5, color=INK)
+    axis.set_xticks(range(4))
+    axis.set_xticklabels(labels, fontsize=9, color=INK)
+    axis.set_xlim(-0.6, 3.6)
+    axis.set_ylim(-0.7, len(order) - 0.3)
+    axis.spines["left"].set_visible(False)
+    axis.tick_params(axis="y", length=0)
+    axis.grid(axis="x", color="white", linewidth=1.4, zorder=2)
+    axis.set_axisbelow(False)
+
+    summary = report["summary"]
+    axis.annotate(f"no mechanism, deployed or proposed,\nreaches either of these\n"
+                  f"({summary['reach_distributed_copies']} of {summary['mechanisms']} and "
+                  f"{summary['reach_derived_artefacts']} of {summary['mechanisms']})",
+                  xy=(2.52, (len(order) - 1) / 2), ha="center", va="center",
+                  fontsize=9, color=UNREACHED, zorder=5,
+                  bbox={"facecolor": SHADE, "edgecolor": "none", "pad": 6})
+    axis.set_title("How far a withdrawal reaches, in ten real mechanisms.\n"
+                   "Blue: deployed national systems.  Orange: blockchain proposals.",
+                   loc="left", color=INK, pad=12)
+
+    figure.savefig(FIGURES / "fig3_reach.png", bbox_inches="tight")
+    plt.close(figure)
+
+
 def main() -> None:
     FIGURES.mkdir(exist_ok=True)
     propagation = json.loads((RESULTS / "propagation.json").read_text())
     attacks = json.loads((RESULTS / "attacks.json").read_text())
+    deployed = json.loads((RESULTS / "deployed.json").read_text())
     figure_distance(propagation)
     figure_detection(attacks)
+    figure_reach(deployed)
     print(f"wrote {FIGURES / 'fig1_distance.png'}")
     print(f"wrote {FIGURES / 'fig2_detection.png'}")
+    print(f"wrote {FIGURES / 'fig3_reach.png'}")
 
 
 if __name__ == "__main__":

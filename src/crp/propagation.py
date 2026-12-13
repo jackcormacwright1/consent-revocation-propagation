@@ -79,7 +79,8 @@ def run(scenario: str, store_cache_ttl: float = 0.0,
         consumer_poll_interval: float | None = None,
         tracks_lineage: bool = True,
         erase_at_source: bool = False,
-        horizon: float = HORIZON,
+        register_delay: float = 0.0,
+        horizon: float | None = None,
         observe_window: float = 24 * 3600.0,
         read_every: float = 60.0,
         pull_to_revoke: float = 10.0) -> Outcome:
@@ -101,11 +102,25 @@ def run(scenario: str, store_cache_ttl: float = 0.0,
     action the architecture offers. It is reported because it changes nothing downstream, which is
     easier to believe when measured than when argued.
 
+    `register_delay` is the time between the patient withdrawing and the ledger holding the withdrawal.
+    Zero is the blockchain assumption and it is nearly right for a chain. It is not right in general:
+    the NHS National Data Opt-Out's own checking service is refreshed every 24 hours, so the register
+    itself is a day behind. Every latency below is measured from the patient's decision rather than
+    from the ledger write, because the patient's decision is the event that matters and measuring from
+    the ledger write is how a register delay disappears from a report.
+
     Latencies are resolved out to `horizon`, and anything still outstanding there is reported as never
-    rather than as the horizon, since the horizon is this function's choice and not a finding. Read
-    counts are taken over the shorter `observe_window` so that every scenario is counted over the same
-    interval and the columns can be compared.
+    rather than as the horizon, since the horizon is this function's choice and not a finding. Left
+    unset it is taken as comfortably longer than every interval the configuration specifies, so that
+    "never" always means the design never does it rather than that the experiment stopped early — a
+    distinction that matters once the intervals are real ones measured in weeks. Read counts are taken
+    over the shorter `observe_window` so that every scenario is counted over the same interval and the
+    columns can be compared.
     """
+    if horizon is None:
+        configured = [store_cache_ttl, register_delay,
+                      0.0 if consumer_poll_interval is None else consumer_poll_interval]
+        horizon = max(HORIZON, 3.0 * max(configured))
     clock = Clock()
     ledger = Ledger()
     key = Ed25519PrivateKey.generate()
@@ -130,13 +145,24 @@ def run(scenario: str, store_cache_ttl: float = 0.0,
     consumer.poll()
 
     # --- the patient withdraws ---
+    # The decision is the event. The ledger write may come later, and if it does, nothing downstream
+    # can know before it: the store and the consumer both read the ledger.
     revoked_at = clock.now
     revocation = Consent("patient-1", "rec-1", "research", "revoke",
-                         issued_at=clock.now, nonce="r1")
-    ledger.append([sign(revocation, key)], timestamp=clock.now)
-    ledger_latency = clock.now - revoked_at
-    if erase_at_source:
-        store.erase("rec-1")
+                         issued_at=revoked_at, nonce="r1")
+    registered_at = revoked_at + register_delay
+    ledger_written = False
+
+    def write_to_register() -> None:
+        nonlocal ledger_written
+        if not ledger_written and clock.now >= registered_at:
+            ledger.append([sign(revocation, key)], timestamp=clock.now)
+            ledger_written = True
+            if erase_at_source:
+                store.erase("rec-1")
+
+    write_to_register()
+    ledger_latency = register_delay
 
     store_latency = NEVER
     consumer_latency = NEVER
@@ -146,6 +172,7 @@ def run(scenario: str, store_cache_ttl: float = 0.0,
     next_probe = revoked_at
 
     while clock.now < deadline:
+        write_to_register()
         if math.isinf(store_latency) and clock.now >= next_probe:
             next_probe = clock.now + PROBE_INTERVAL
             allowed, _ = store.authorised("rec-1", "research")
@@ -168,6 +195,8 @@ def run(scenario: str, store_cache_ttl: float = 0.0,
         # nothing at all is pending the loop falls straight through to the deadline, so a configuration
         # in which nothing will ever happen costs one iteration rather than a week of them.
         candidates: list[float] = []
+        if not ledger_written:
+            candidates.append(registered_at)
         if math.isinf(store_latency):
             candidates.append(next_probe)
         if next_read <= observe_until:
@@ -225,6 +254,26 @@ SCENARIOS: list[dict] = [
      "consumer_poll_interval": None, "erase_at_source": True},
 ]
 
+#: Two configurations taken from the published figures of real mechanisms rather than chosen. See
+#: `deployed.py` for the sources. These are the rows that stop this being a thought experiment: the
+#: cache lifetime in the first is not a plausible number, it is a number in a national policy document.
+CALIBRATED: list[dict] = [
+    # NHS National Data Opt-Out, operational policy guidance §8.4: the checking service is refreshed
+    # every 24 hours, a local cache of opt-out status must be refreshed at least every 7 days, and the
+    # organisation then has 13 days to disclose from it. The policy's stated end-to-end maximum is 21
+    # days. The register delay runs inside the cache lifetime rather than stacking on top of it, so
+    # the figure the harness observes is the 20-day custodian window; 21 days is the policy's own
+    # number and `deployed.py` is where it is recorded.
+    {"scenario": "NHS opt-out (published figures)", "store_cache_ttl": 20 * 24 * 3600.0,
+     "register_delay": 24 * 3600.0, "consumer_poll_interval": None},
+    # The same national mechanism with the propagation layer the five most advanced blockchain
+    # proposals describe: an event listener that tells the custodian at once. This is the whole of
+    # what that literature contributes, and on these figures it is worth 20 days.
+    {"scenario": "NHS opt-out + on-chain listener", "store_cache_ttl": 0.0,
+     "register_delay": 0.0, "consumer_poll_interval": None},
+]
 
-def run_all() -> list[Outcome]:
-    return [run(**scenario) for scenario in SCENARIOS]
+
+def run_all(include_calibrated: bool = True) -> list[Outcome]:
+    scenarios = [*SCENARIOS, *CALIBRATED] if include_calibrated else list(SCENARIOS)
+    return [run(**scenario) for scenario in scenarios]

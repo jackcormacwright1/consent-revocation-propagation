@@ -1,0 +1,371 @@
+{
+  "mechanisms": [
+    {
+      "name": "NHS National Data Opt-Out",
+      "kind": "deployed",
+      "scale": "~60 million people in England",
+      "tiers": 1,
+      "strongest_tier": "opt-out set",
+      "source": "NHS Digital, National Data Opt-Out Operational Policy Guidance, \u00a78.4",
+      "source_url": "https://digital.nhs.uk/services/national-data-opt-out/operational-policy-guidance-document/applying-the-national-data-opt-out",
+      "distances": {
+        "register": {
+          "reaches": true,
+          "delay": 86400.0,
+          "note": "checking service refreshed every 24 hours"
+        },
+        "custodian": {
+          "reaches": true,
+          "delay": 1728000.0,
+          "note": "7-day cache refresh plus 13 days to disclose; 21 days end to end"
+        },
+        "distributed_copies": {
+          "reaches": false,
+          "delay": null,
+          "note": "not retrospective; disclosed data is not recalled"
+        },
+        "derived_artefacts": {
+          "reaches": false,
+          "delay": null,
+          "note": "not addressed"
+        }
+      },
+      "distances_reached": 2,
+      "published_total_delay": 1814400.0
+    },
+    {
+      "name": "UK Biobank",
+      "kind": "deployed",
+      "scale": "~500,000 participants",
+      "tiers": 3,
+      "strongest_tier": "no further use",
+      "source": "UK Biobank participant consent form",
+      "source_url": "https://biobank.ndph.ox.ac.uk/ukb/ukb/docs/Consent.pdf",
+      "distances": {
+        "register": {
+          "reaches": true,
+          "delay": null,
+          "note": "withdrawal recorded; no timescale published"
+        },
+        "custodian": {
+          "reaches": true,
+          "delay": null,
+          "note": "data and samples no longer made available to researchers"
+        },
+        "distributed_copies": {
+          "reaches": false,
+          "delay": null,
+          "note": "distributed sample remnants may not be traceable"
+        },
+        "derived_artefacts": {
+          "reaches": false,
+          "delay": null,
+          "note": "data cannot be removed from analyses already performed"
+        }
+      },
+      "distances_reached": 2,
+      "published_total_delay": null
+    },
+    {
+      "name": "NIHR BioResource",
+      "kind": "deployed",
+      "scale": "~250,000 volunteers",
+      "tiers": 2,
+      "strongest_tier": "no further use",
+      "source": "NIHR BioResource, Leaving the BioResource",
+      "source_url": "https://www.bioresource.nihr.ac.uk/participants/members/leave-us/",
+      "distances": {
+        "register": {
+          "reaches": true,
+          "delay": null,
+          "note": "withdrawal recorded; no timescale published"
+        },
+        "custodian": {
+          "reaches": true,
+          "delay": null,
+          "note": "central samples destroyed; new sharing stopped"
+        },
+        "distributed_copies": {
+          "reaches": false,
+          "delay": null,
+          "note": "data already shared with researchers cannot be recalled"
+        },
+        "derived_artefacts": {
+          "reaches": false,
+          "delay": null,
+          "note": "not addressed"
+        }
+      },
+      "distances_reached": 2,
+      "published_total_delay": null
+    },
+    {
+      "name": "Genomics England (100,000 Genomes)",
+      "kind": "deployed",
+      "scale": "~85,000 participants",
+      "tiers": 2,
+      "strongest_tier": "full withdrawal",
+      "source": "Genomics England, Continuation in the 100,000 Genomes Project consent form",
+      "source_url": "https://www.genomicsengland.co.uk/assets/forms/Continuation-in-the-100K-Genomes-Project-consent-form_2023-04-11-145009_grnv.pdf",
+      "distances": {
+        "register": {
+          "reaches": true,
+          "delay": null,
+          "note": "withdrawal recorded; no timescale published"
+        },
+        "custodian": {
+          "reaches": true,
+          "delay": null,
+          "note": "data and samples removed from the research library; no new research"
+        },
+        "distributed_copies": {
+          "reaches": false,
+          "delay": null,
+          "note": "not addressed"
+        },
+        "derived_artefacts": {
+          "reaches": false,
+          "delay": null,
+          "note": "cannot remove data from research already started or completed"
+        }
+      },
+      "distances_reached": 2,
+      "published_total_delay": null
+    },
+    {
+      "name": "DynamiChain (Kim et al., 2021)",
+      "kind": "proposed",
+      "scale": "conceptual",
+      "tiers": 1,
+      "strongest_tier": "consent expiry",
+      "source": "Phuyal et al., Blockchain-Based Dynamic and Revocable Consent for Secondary Health Data Use: Systematic Review, 2026",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13287375/",
+      "distances": {
+        "register": {
+          "reaches": true,
+          "delay": 0.0,
+          "note": "on-chain timestamp checks"
+        },
+        "custodian": {
+          "reaches": false,
+          "delay": null,
+          "note": "no listener or API described"
+        },
+        "distributed_copies": {
+          "reaches": false,
+          "delay": null,
+          "note": "not addressed"
+        },
+        "derived_artefacts": {
+          "reaches": false,
+          "delay": null,
+          "note": "not addressed"
+        }
+      },
+      "distances_reached": 1,
+      "published_total_delay": 0.0
+    },
+    {
+      "name": "BEST (Dong et al., 2023)",
+      "kind": "proposed",
+      "scale": "single-site laboratory prototype",
+      "tiers": 1,
+      "strongest_tier": "revoke",
+      "source": "Phuyal et al., Blockchain-Based Dynamic and Revocable Consent for Secondary Health Data Use: Systematic Review, 2026",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13287375/",
+      "distances": {
+        "register": {
+          "reaches": true,
+          "delay": 0.0,
+          "note": "on-chain"
+        },
+        "custodian": {
+          "reaches": true,
+          "delay": 0.0,
+          "note": "event listener to off-chain access controllers"
+        },
+        "distributed_copies": {
+          "reaches": false,
+          "delay": null,
+          "note": "cross-institution behaviour not reported"
+        },
+        "derived_artefacts": {
+          "reaches": false,
+          "delay": null,
+          "note": "not addressed"
+        }
+      },
+      "distances_reached": 2,
+      "published_total_delay": 0.0
+    },
+    {
+      "name": "METORY (Huh et al., 2022)",
+      "kind": "proposed",
+      "scale": "multicentre clinical trial pilot",
+      "tiers": 1,
+      "strongest_tier": "revoke",
+      "source": "Phuyal et al., Blockchain-Based Dynamic and Revocable Consent for Secondary Health Data Use: Systematic Review, 2026",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13287375/",
+      "distances": {
+        "register": {
+          "reaches": true,
+          "delay": 0.0,
+          "note": "on-chain"
+        },
+        "custodian": {
+          "reaches": true,
+          "delay": 0.0,
+          "note": "contract status passed to site controllers"
+        },
+        "distributed_copies": {
+          "reaches": false,
+          "delay": null,
+          "note": "not addressed"
+        },
+        "derived_artefacts": {
+          "reaches": false,
+          "delay": null,
+          "note": "not addressed"
+        }
+      },
+      "distances_reached": 2,
+      "published_total_delay": 0.0
+    },
+    {
+      "name": "Roman-Martinez et al. (2023)",
+      "kind": "proposed",
+      "scale": "architecture description, not benchmarked",
+      "tiers": 1,
+      "strongest_tier": "withdrawal",
+      "source": "Phuyal et al., Blockchain-Based Dynamic and Revocable Consent for Secondary Health Data Use: Systematic Review, 2026",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13287375/",
+      "distances": {
+        "register": {
+          "reaches": true,
+          "delay": 0.0,
+          "note": "on-chain"
+        },
+        "custodian": {
+          "reaches": true,
+          "delay": null,
+          "note": "API gateway to cross-institution services; no figure"
+        },
+        "distributed_copies": {
+          "reaches": false,
+          "delay": null,
+          "note": "not addressed"
+        },
+        "derived_artefacts": {
+          "reaches": false,
+          "delay": null,
+          "note": "not addressed"
+        }
+      },
+      "distances_reached": 2,
+      "published_total_delay": null
+    },
+    {
+      "name": "Can et al. (2024)",
+      "kind": "proposed",
+      "scale": "prototype, no deployment reported",
+      "tiers": 1,
+      "strongest_tier": "withdrawal",
+      "source": "Phuyal et al., Blockchain-Based Dynamic and Revocable Consent for Secondary Health Data Use: Systematic Review, 2026",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13287375/",
+      "distances": {
+        "register": {
+          "reaches": true,
+          "delay": 0.0,
+          "note": "on-chain"
+        },
+        "custodian": {
+          "reaches": true,
+          "delay": null,
+          "note": "listeners cascade withdrawal to custodians; no figure"
+        },
+        "distributed_copies": {
+          "reaches": false,
+          "delay": null,
+          "note": "not addressed"
+        },
+        "derived_artefacts": {
+          "reaches": false,
+          "delay": null,
+          "note": "not addressed"
+        }
+      },
+      "distances_reached": 2,
+      "published_total_delay": null
+    },
+    {
+      "name": "the other 50 of 55 studies",
+      "kind": "proposed",
+      "scale": "varies",
+      "tiers": 1,
+      "strongest_tier": "revoke",
+      "source": "Phuyal et al., Blockchain-Based Dynamic and Revocable Consent for Secondary Health Data Use: Systematic Review, 2026",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13287375/",
+      "distances": {
+        "register": {
+          "reaches": true,
+          "delay": 0.0,
+          "note": "on-chain"
+        },
+        "custodian": {
+          "reaches": false,
+          "delay": null,
+          "note": "no propagation mechanism described"
+        },
+        "distributed_copies": {
+          "reaches": false,
+          "delay": null,
+          "note": "not addressed"
+        },
+        "derived_artefacts": {
+          "reaches": false,
+          "delay": null,
+          "note": "not addressed"
+        }
+      },
+      "distances_reached": 1,
+      "published_total_delay": 0.0
+    }
+  ],
+  "summary": {
+    "mechanisms": 10,
+    "deployed": 4,
+    "proposed": 6,
+    "reach_distributed_copies": 0,
+    "reach_derived_artefacts": 0,
+    "furthest_distance_any_mechanism_reaches": "custodian",
+    "deployed_disclosing_the_limit": 4,
+    "deployed_total": 4,
+    "nhs_total_delay_days": 21.0,
+    "nhs_register_delay_days": 1.0,
+    "nhs_register_share_of_delay": 0.047619047619047616,
+    "extra": {
+      "review_counts": {
+        "studies_screened": 55,
+        "addressed_right_to_erasure": 9,
+        "any_usability_testing": 11,
+        "any_propagation_mechanism": 5,
+        "beyond_conceptual_design": 3,
+        "measured_propagation_latency": 0
+      }
+    }
+  },
+  "distance_meaning": {
+    "register": "the consent decision is recorded where the system looks it up",
+    "custodian": "the holder of the records stops releasing them",
+    "distributed_copies": "copies already in the hands of data users are withdrawn",
+    "derived_artefacts": "results already computed from the record cease to embody it"
+  },
+  "review_counts": {
+    "studies_screened": 55,
+    "addressed_right_to_erasure": 9,
+    "any_usability_testing": 11,
+    "any_propagation_mechanism": 5,
+    "beyond_conceptual_design": 3,
+    "measured_propagation_latency": 0
+  }
+}

@@ -205,8 +205,22 @@ def test_without_lineage_contamination_is_unanswerable_rather_than_absent(wired)
 # --------------------------------------------------------------------------------------------------
 
 
-def test_the_ledger_is_never_the_bottleneck() -> None:
-    assert all(outcome.ledger_latency == 0.0 for outcome in run_all())
+def test_the_ledger_is_instant_wherever_it_is_a_chain() -> None:
+    """True of every configuration except the one taken from a real system's published figures."""
+    assert all(outcome.ledger_latency == 0.0 for outcome in run_all(include_calibrated=False))
+
+
+def test_the_register_is_a_small_share_of_the_delay_even_where_it_is_not_instant() -> None:
+    """The claim the invented scenarios could not test, because I had set their register delay to zero.
+
+    The NHS National Data Opt-Out's checking service is refreshed every 24 hours, so its register
+    really is a day behind — and that day is a twentieth of the delay the same policy publishes. A
+    consent ledger replaces the register. This is the size of the thing it replaces.
+    """
+    nhs = next(o for o in run_all() if o.scenario == "NHS opt-out (published figures)")
+    assert nhs.ledger_latency == 24 * 3600.0
+    assert nhs.store_latency > 0.0
+    assert nhs.ledger_latency / (nhs.ledger_latency + nhs.store_latency) < 0.06
 
 
 def test_store_latency_never_exceeds_its_cache_lifetime() -> None:

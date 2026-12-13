@@ -1,0 +1,321 @@
+{
+  "draws_per_configuration": 400,
+  "useful_within_mmhg": 5.0,
+  "cohorts": [
+    10,
+    30,
+    100,
+    300,
+    1000,
+    3000,
+    10000
+  ],
+  "attempts": [
+    {
+      "cohort_size": 10,
+      "decimals": null,
+      "draws": 400,
+      "median_error": 1.1368683772161603e-13,
+      "median_baseline_error": 11.300738168983543,
+      "advantage": 99402344153995.75,
+      "success_rate": 1.0,
+      "baseline_success_rate": 0.2325
+    },
+    {
+      "cohort_size": 30,
+      "decimals": null,
+      "draws": 400,
+      "median_error": 2.8421709430404007e-13,
+      "median_baseline_error": 12.045998399492056,
+      "advantage": 42383088986920.33,
+      "success_rate": 1.0,
+      "baseline_success_rate": 0.2225
+    },
+    {
+      "cohort_size": 100,
+      "decimals": null,
+      "draws": 400,
+      "median_error": 1.0231815394945443e-12,
+      "median_baseline_error": 11.015417464864818,
+      "advantage": 10765848522156.174,
+      "success_rate": 1.0,
+      "baseline_success_rate": 0.2375
+    },
+    {
+      "cohort_size": 300,
+      "decimals": null,
+      "draws": 400,
+      "median_error": 3.467448550509289e-12,
+      "median_baseline_error": 10.850184549213843,
+      "advantage": 3129155167311.7686,
+      "success_rate": 1.0,
+      "baseline_success_rate": 0.265
+    },
+    {
+      "cohort_size": 1000,
+      "decimals": null,
+      "draws": 400,
+      "median_error": 9.350742402602918e-12,
+      "median_baseline_error": 10.693748172792468,
+      "advantage": 1143625576704.5518,
+      "success_rate": 1.0,
+      "baseline_success_rate": 0.2375
+    },
+    {
+      "cohort_size": 3000,
+      "decimals": null,
+      "draws": 400,
+      "median_error": 3.220179678464774e-11,
+      "median_baseline_error": 9.980909110094146,
+      "advantage": 309948826049.7489,
+      "success_rate": 1.0,
+      "baseline_success_rate": 0.245
+    },
+    {
+      "cohort_size": 10000,
+      "decimals": null,
+      "draws": 400,
+      "median_error": 1.1658585208351724e-10,
+      "median_baseline_error": 11.511644178417626,
+      "advantage": 98739632405.57837,
+      "success_rate": 1.0,
+      "baseline_success_rate": 0.23
+    },
+    {
+      "cohort_size": 10,
+      "decimals": 2,
+      "draws": 400,
+      "median_error": 0.0264097861029029,
+      "median_baseline_error": 12.076156667991704,
+      "advantage": 457.2606768164746,
+      "success_rate": 0.995,
+      "baseline_success_rate": 0.2275
+    },
+    {
+      "cohort_size": 30,
+      "decimals": 2,
+      "draws": 400,
+      "median_error": 0.07866486496125447,
+      "median_baseline_error": 10.417980262734766,
+      "advantage": 132.43498565548964,
+      "success_rate": 0.9875,
+      "baseline_success_rate": 0.24
+    },
+    {
+      "cohort_size": 100,
+      "decimals": 2,
+      "draws": 400,
+      "median_error": 0.27690799571949753,
+      "median_baseline_error": 12.049350224418895,
+      "advantage": 43.513912240456406,
+      "success_rate": 0.965,
+      "baseline_success_rate": 0.2425
+    },
+    {
+      "cohort_size": 300,
+      "decimals": 2,
+      "draws": 400,
+      "median_error": 0.8251159577017972,
+      "median_baseline_error": 10.724440890674593,
+      "advantage": 12.997495431485136,
+      "success_rate": 0.88,
+      "baseline_success_rate": 0.25
+    },
+    {
+      "cohort_size": 1000,
+      "decimals": 2,
+      "draws": 400,
+      "median_error": 2.9690745680047215,
+      "median_baseline_error": 11.842982244420234,
+      "advantage": 3.988778985897602,
+      "success_rate": 0.5275,
+      "baseline_success_rate": 0.225
+    },
+    {
+      "cohort_size": 3000,
+      "decimals": 2,
+      "draws": 400,
+      "median_error": 8.925550521202652,
+      "median_baseline_error": 12.115089179545322,
+      "advantage": 1.3573492358556392,
+      "success_rate": 0.085,
+      "baseline_success_rate": 0.2375
+    },
+    {
+      "cohort_size": 10000,
+      "decimals": 2,
+      "draws": 400,
+      "median_error": 11.276342015167081,
+      "median_baseline_error": 10.294719874892742,
+      "advantage": 0.9129485307421482,
+      "success_rate": 0.0,
+      "baseline_success_rate": 0.26
+    },
+    {
+      "cohort_size": 10,
+      "decimals": 1,
+      "draws": 400,
+      "median_error": 0.27646007511880555,
+      "median_baseline_error": 11.139285299765575,
+      "advantage": 40.2925641070545,
+      "success_rate": 0.955,
+      "baseline_success_rate": 0.2625
+    },
+    {
+      "cohort_size": 30,
+      "decimals": 1,
+      "draws": 400,
+      "median_error": 0.8718112658797565,
+      "median_baseline_error": 11.420106351577857,
+      "advantage": 13.099287424387288,
+      "success_rate": 0.8725,
+      "baseline_success_rate": 0.2125
+    },
+    {
+      "cohort_size": 100,
+      "decimals": 1,
+      "draws": 400,
+      "median_error": 3.1187144599146492,
+      "median_baseline_error": 10.495631760388157,
+      "advantage": 3.3653711794684127,
+      "success_rate": 0.4925,
+      "baseline_success_rate": 0.2525
+    },
+    {
+      "cohort_size": 300,
+      "decimals": 1,
+      "draws": 400,
+      "median_error": 8.950844139574613,
+      "median_baseline_error": 9.88050486808222,
+      "advantage": 1.1038629110295053,
+      "success_rate": 0.0925,
+      "baseline_success_rate": 0.2275
+    },
+    {
+      "cohort_size": 1000,
+      "decimals": 1,
+      "draws": 400,
+      "median_error": 12.70278919047378,
+      "median_baseline_error": 11.759899480108572,
+      "advantage": 0.925773017545445,
+      "success_rate": 0.0,
+      "baseline_success_rate": 0.2575
+    },
+    {
+      "cohort_size": 3000,
+      "decimals": 1,
+      "draws": 400,
+      "median_error": 10.55480732027484,
+      "median_baseline_error": 10.255301273468127,
+      "advantage": 0.9716237314696036,
+      "success_rate": 0.0,
+      "baseline_success_rate": 0.2675
+    },
+    {
+      "cohort_size": 10000,
+      "decimals": 1,
+      "draws": 400,
+      "median_error": 10.58182588748651,
+      "median_baseline_error": 10.42405416368485,
+      "advantage": 0.9850903118725256,
+      "success_rate": 0.0,
+      "baseline_success_rate": 0.2575
+    },
+    {
+      "cohort_size": 10,
+      "decimals": 0,
+      "draws": 400,
+      "median_error": 3.059687614866853,
+      "median_baseline_error": 11.505815155433297,
+      "advantage": 3.760454204385826,
+      "success_rate": 0.51,
+      "baseline_success_rate": 0.23
+    },
+    {
+      "cohort_size": 30,
+      "decimals": 0,
+      "draws": 400,
+      "median_error": 8.549463167434446,
+      "median_baseline_error": 12.264138820619607,
+      "advantage": 1.4344922693315578,
+      "success_rate": 0.09,
+      "baseline_success_rate": 0.225
+    },
+    {
+      "cohort_size": 100,
+      "decimals": 0,
+      "draws": 400,
+      "median_error": 11.751620401724523,
+      "median_baseline_error": 10.895038752137026,
+      "advantage": 0.9271094861554756,
+      "success_rate": 0.0,
+      "baseline_success_rate": 0.2425
+    },
+    {
+      "cohort_size": 300,
+      "decimals": 0,
+      "draws": 400,
+      "median_error": 10.868993096647827,
+      "median_baseline_error": 10.817224367739875,
+      "advantage": 0.9952370262408283,
+      "success_rate": 0.0,
+      "baseline_success_rate": 0.255
+    },
+    {
+      "cohort_size": 1000,
+      "decimals": 0,
+      "draws": 400,
+      "median_error": 10.605289250028697,
+      "median_baseline_error": 10.520899313836097,
+      "advantage": 0.992042655866989,
+      "success_rate": 0.0,
+      "baseline_success_rate": 0.235
+    },
+    {
+      "cohort_size": 3000,
+      "decimals": 0,
+      "draws": 400,
+      "median_error": 9.966391741965666,
+      "median_baseline_error": 9.966391741965666,
+      "advantage": 1.0,
+      "success_rate": 0.0,
+      "baseline_success_rate": 0.25
+    },
+    {
+      "cohort_size": 10000,
+      "decimals": 0,
+      "draws": 400,
+      "median_error": 11.467370355671477,
+      "median_baseline_error": 11.467370355671477,
+      "advantage": 1.0,
+      "success_rate": 0.0,
+      "baseline_success_rate": 0.2325
+    }
+  ],
+  "thresholds": {
+    "2": {
+      "predicted": 1600.0,
+      "measured": 3000
+    },
+    "1": {
+      "predicted": 160.0,
+      "measured": 300
+    },
+    "0": {
+      "predicted": 16.0,
+      "measured": 30
+    }
+  },
+  "regression": {
+    "cohort_size": 1000,
+    "slope_before": 0.6410484860344603,
+    "slope_after": 0.6409049150773833,
+    "slope_shift": 0.000143570957076955,
+    "withdrawn_covariate": 51.50876265312072,
+    "withdrawn_outcome": 130.37647288555257,
+    "sufficient_statistics_recovered": 130.376472885546,
+    "sufficient_statistics_error": 6.565414878423326e-12,
+    "coefficients_only_prediction": 120.9169057843669,
+    "coefficients_only_error": 9.45956710118567
+  }
+}

@@ -12,6 +12,7 @@ license = { text = "MIT" }
 dependencies = [
     "cryptography>=42",
     "matplotlib>=3.8",
+    "numpy>=1.26",
 ]
 
 [project.optional-dependencies]
