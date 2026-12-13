@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.DS_Store
+
+# Everything in results/ is produced by the scripts in under a second — the simulation has no data to
+# download and no model to fit — so the JSON is committed rather than ignored. It is the record the
+# README's numbers are checked against by scripts/04_verify.py.

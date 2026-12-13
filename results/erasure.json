@@ -1,0 +1,24 @@
+{
+  "blocks": 2,
+  "verifies_before": true,
+  "consent_before": false,
+  "grant_redacted": true,
+  "head_unchanged_after_redaction": true,
+  "verifies_after_redaction": true,
+  "verify_reason_after_redaction": "chain intact",
+  "surviving_decisions_after_redaction": [
+    [
+      "revoke",
+      "research"
+    ]
+  ],
+  "consent_after_redacting_the_grant": false,
+  "revocation_redacted": true,
+  "verifies_after_erasing_the_revocation": true,
+  "verify_reason_after_erasing_the_revocation": "chain intact",
+  "consent_before_erasing_the_revocation": false,
+  "consent_after_erasing_the_revocation": true,
+  "erasure_reinstated_consent": true,
+  "consent_after_erasing_everything": false,
+  "surviving_decisions_after_erasing_everything": 0
+}

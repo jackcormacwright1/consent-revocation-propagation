@@ -1,0 +1,138 @@
+{
+  "attacks": [
+    {
+      "attack": "rewrite a past decision",
+      "history": "revocation followed by a later decision",
+      "log_detects_alone": false,
+      "chain_detects_alone": true,
+      "log_detects_with_keys": true,
+      "chain_detects_with_anchor": true,
+      "log_detects_with_anchor": true,
+      "answer_flipped": true
+    },
+    {
+      "attack": "delete a past decision",
+      "history": "revocation followed by a later decision",
+      "log_detects_alone": false,
+      "chain_detects_alone": true,
+      "log_detects_with_keys": false,
+      "chain_detects_with_anchor": true,
+      "log_detects_with_anchor": true,
+      "answer_flipped": true
+    },
+    {
+      "attack": "reorder two decisions",
+      "history": "revocation followed by a later decision",
+      "log_detects_alone": false,
+      "chain_detects_alone": true,
+      "log_detects_with_keys": false,
+      "chain_detects_with_anchor": true,
+      "log_detects_with_anchor": true,
+      "answer_flipped": true
+    },
+    {
+      "attack": "forge a new decision",
+      "history": "revocation followed by a later decision",
+      "log_detects_alone": false,
+      "chain_detects_alone": false,
+      "log_detects_with_keys": true,
+      "chain_detects_with_anchor": true,
+      "log_detects_with_anchor": true,
+      "answer_flipped": true
+    },
+    {
+      "attack": "withhold recent history",
+      "history": "revocation followed by a later decision",
+      "log_detects_alone": false,
+      "chain_detects_alone": false,
+      "log_detects_with_keys": false,
+      "chain_detects_with_anchor": true,
+      "log_detects_with_anchor": true,
+      "answer_flipped": true
+    },
+    {
+      "attack": "rewrite a past decision",
+      "history": "revocation is the latest decision",
+      "log_detects_alone": false,
+      "chain_detects_alone": false,
+      "log_detects_with_keys": true,
+      "chain_detects_with_anchor": true,
+      "log_detects_with_anchor": true,
+      "answer_flipped": true
+    },
+    {
+      "attack": "delete a past decision",
+      "history": "revocation is the latest decision",
+      "log_detects_alone": false,
+      "chain_detects_alone": false,
+      "log_detects_with_keys": false,
+      "chain_detects_with_anchor": true,
+      "log_detects_with_anchor": true,
+      "answer_flipped": true
+    },
+    {
+      "attack": "reorder two decisions",
+      "history": "revocation is the latest decision",
+      "log_detects_alone": false,
+      "chain_detects_alone": true,
+      "log_detects_with_keys": false,
+      "chain_detects_with_anchor": true,
+      "log_detects_with_anchor": true,
+      "answer_flipped": true
+    },
+    {
+      "attack": "forge a new decision",
+      "history": "revocation is the latest decision",
+      "log_detects_alone": false,
+      "chain_detects_alone": false,
+      "log_detects_with_keys": true,
+      "chain_detects_with_anchor": true,
+      "log_detects_with_anchor": true,
+      "answer_flipped": true
+    },
+    {
+      "attack": "withhold recent history",
+      "history": "revocation is the latest decision",
+      "log_detects_alone": false,
+      "chain_detects_alone": false,
+      "log_detects_with_keys": false,
+      "chain_detects_with_anchor": true,
+      "log_detects_with_anchor": true,
+      "answer_flipped": true
+    }
+  ],
+  "detected_of_total": {
+    "log_detects_alone": [
+      0,
+      10
+    ],
+    "chain_detects_alone": [
+      4,
+      10
+    ],
+    "log_detects_with_keys": [
+      4,
+      10
+    ],
+    "log_detects_with_anchor": [
+      10,
+      10
+    ],
+    "chain_detects_with_anchor": [
+      10,
+      10
+    ],
+    "answer_flipped": [
+      10,
+      10
+    ]
+  },
+  "replica_disagreement": {
+    "honest_head": "e6b1b7e9cee572800c66231a9102c46fa050c4c9f893e01f6cd13d02d3bd2efd",
+    "withheld_head": "7f7247b7f1d8420d94376e27eab577810760828cbb8efef7984d63e9cd4d519f",
+    "both_verify_alone": true,
+    "heads_differ": true,
+    "honest_answer": false,
+    "withheld_answer": true
+  }
+}
